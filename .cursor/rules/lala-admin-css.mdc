@@ -1,0 +1,60 @@
+---
+description: Tokens, class contracts, and UI patterns for admin CSS/HTML
+globs: admin/**/*
+alwaysApply: false
+---
+
+# Lala Admin — CSS & markup
+
+## Tokens & naming
+
+- Variables: `--lala-*` in `admin/tokens/semantic.css` only — **no hardcoded hex** in component CSS when a token exists.
+- Classes: `.lala-*` prefix; BEM modifiers with `--` (e.g. `.lala-btn--save`).
+- Font: Pretendard stack via `--lala-font-family`. Canvas `#f5f5f0`, body 14px.
+
+## Button intents (do not merge)
+
+| Class | Token | Use |
+|-------|-------|-----|
+| `.lala-btn--save` | `--lala-color-action` (green) | Form footer primary |
+| `.lala-btn--accent` | `--lala-color-accent` (blue) | List Add, links, counts |
+| `.lala-btn--modal-primary` | `--lala-color-action-modal` | Modal confirm |
+| `.lala-btn--secondary` | border + muted text | Cancel |
+| `.lala-btn--danger` | `--lala-color-danger` | Delete only |
+
+## Forms
+
+```
+.lala-form-card → .lala-form-row → .lala-form-label + .lala-form-control
+```
+
+- Label column: `--lala-color-bg-label`, min row height `--lala-form-row-min-height` (64px).
+- Control padding: **4×16px** for input, select, and textarea wrappers.
+- Read-only DB values: `.lala-control-text` — never disabled `<input>` as fake display.
+- Stacked vertical forms: `stacked-form.css` / `.lala-stacked-*`.
+
+## Data tables (AG Grid)
+
+- Wrapper: `.lala-data-table.lala-ag-grid.ag-theme-quartz`
+- Default: `wrapText` + `autoHeight`; **no fixed `rowHeight`** when text wraps.
+- List pages: `.lala-table-panel__*` toolbar (count + `.lala-search` + grid).
+
+## Color pitfalls
+
+- `--lala-color-text-muted` (#7d829b) for labels and table headers.
+- `--lala-color-muted` (#cad979) is **chart/decorative only** — not UI muted text.
+
+## File map (quick)
+
+| Component | CSS file |
+|-----------|----------|
+| Button | `buttons.css` |
+| FormGrid | `forms.css` |
+| StackedForm | `stacked-form.css` |
+| SearchField | `search.css` |
+| DataTable / AG Grid | `data-table.css`, `ag-grid.css`, `table-panel.css` |
+| Tabs | `tabs.css` |
+| Modal | `modal.css` |
+| Charts | `charts.css` |
+
+Import order: `admin/css/index.css` aggregates all layers.

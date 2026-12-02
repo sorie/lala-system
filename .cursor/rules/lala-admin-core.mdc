@@ -1,0 +1,42 @@
+---
+description: Lala Admin DS scope, layers, and what belongs in this repo
+alwaysApply: true
+---
+
+# Lala Admin — project context
+
+**lala-system** is a portable **Layer-1 admin design system**: CSS tokens, component patterns, and a static preview catalog. It is **not** a product app shell.
+
+## Three layers
+
+| Layer | Where | Include | Exclude |
+|-------|-------|---------|---------|
+| **1 — DS** | `admin/` here | `--lala-*` tokens, `.lala-*` classes, AG Grid chrome rules | Product routes, domain column headers, sample business data |
+| **2 — Project** | Each app repo | CSS Modules, sidebar, logo, route layout | — |
+| **3 — Domain** | App code only | `columnDefs`, field names, business copy | — |
+
+## Source of truth (read before changing UI)
+
+1. `DESIGN.md` — colors, typography, spacing, component specs
+2. `admin/tokens/semantic.css` — runtime CSS variables
+3. `admin/patterns/component-inventory.md` — class → file mapping
+4. `admin/preview/index.html` — living component catalog
+
+## Catalog vs product
+
+- Preview **catalog nav** (`admin/css/catalog.css`) documents components by name (Button, FormGrid, DataTable).
+- Do **not** model a branded product sidebar or domain-specific menu in this repo.
+
+## Preview
+
+```bash
+cd admin/preview && python3 -m http.server 8765
+```
+
+## When adding or changing components
+
+1. Extend the matching file under `admin/css/` (see inventory mapping).
+2. Use existing `--lala-*` / `.lala-*` naming — no new prefix.
+3. Add or update a section in `admin/preview/index.html`.
+4. Keep static layout/color/spacing in CSS; inline styles only for dynamic values (e.g. chart coordinates).
+5. Preview sample copy must stay **domain-neutral** — no industry-specific labels in charts, tables, or forms.
